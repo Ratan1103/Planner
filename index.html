@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>RRB SM 50-Day Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -238,4 +241,5 @@ $("next").onclick=()=>{cur++;render();scrollTo(0,0)};
 $("today").onclick=()=>{cur=Math.min(50,Math.max(1,dayOf()));render();scrollTo(0,0)};
 $("sd").onchange=e=>{if(e.target.value){start=e.target.value;put("start",start);cur=Math.min(50,Math.max(1,dayOf()));render()}};
 render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
