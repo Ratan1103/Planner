@@ -51,7 +51,10 @@ h1 span{font-size:18px;color:var(--mut);font-weight:600;letter-spacing:0}
 .tm{font-size:12px;font-weight:700;color:var(--accT)}
 .tx{font-size:14.5px;line-height:1.4;display:block}
 .tx b{font-weight:700}
-.ac{display:flex;gap:4px;flex:none}
+.ac{display:flex;flex-direction:column;gap:4px;flex:none}
+.ac .plus{background:var(--acc);color:#fff;font-size:20px;line-height:1}
+.empty{color:var(--mut);font-size:13.5px;background:#f4faff;border-radius:18px;padding:14px;margin-bottom:10px}
+.mvb{width:100%;margin-top:2px}
 .ac button{width:32px;height:32px;border-radius:50%;border:0;background:var(--acc2);color:var(--accT);font-size:14px;font-weight:700}
 .b{border:0;background:var(--acc2);color:var(--accT);border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px}
 .b.p{background:var(--acc);color:#fff;box-shadow:0 6px 14px rgba(91,184,247,.35)}
@@ -78,11 +81,16 @@ input[type=date]{border:1.5px solid var(--acc3);background:#fff;color:var(--ink)
 <div class="wk" id="wk"></div>
 <div class="sec">Plan for the day</div>
 <div id="list"></div>
+<button class="b mvb" id="mv">⏳ Move unfinished study tasks to pending</button>
 <div class="sec">Add an extra task</div>
 <div class="add"><input class="ei tmi" id="atm" type="time" aria-label="Time (optional)"><input class="ei" id="at" type="text" placeholder="e.g. Revise notes, call a friend…"><button class="b p" id="ab">Add</button></div>
+<div class="sec">Pending works <span class="pill" id="pc">0</span></div>
+<div id="pend"></div>
+<div class="add"><input class="ei" id="pin" type="text" placeholder="Add something to pending…"><button class="b p" id="pbtn">Add</button></div>
 <div class="sec">Notes / mock score (%)</div>
 <textarea id="note" placeholder="Score, weak topics, mistakes to revisit…"></textarea>
 <div class="row"><label for="sd">Day 1 starts on</label><input type="date" id="sd"></div>
+<div class="tip">Tip: use your browser’s “Add to Home Screen” so this opens like an app. Your ticks and edits are saved on this device.</div>
 </main>
 <div class="dock"><button class="n" id="prev" aria-label="Previous day">‹</button><button class="t" id="today">Today</button><button class="n" id="next" aria-label="Next day">›</button></div>
 <script>
@@ -174,7 +182,7 @@ function items(n){
  r.push(["sleep","22:30","Lights out (7–8 hours of sleep)"]);
  return {r,mock};
 }
-function dayDone(n){const {r}=items(n),c=get("d"+n,{});return r.every(x=>c[x[0]])&&get("x"+n,[]).every(x=>c[x.id])}
+function dayDone(n){const {r}=items(n),c=get("d"+n,{}),hd=get("h"+n,{});return r.every(x=>hd[x[0]]||c[x[0]])&&get("x"+n,[]).every(x=>c[x.id])}
 let editing=null,editDay=0;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const TM=/^(\d{1,2}):(\d{2})$/;
@@ -189,7 +197,8 @@ function render(){
  $("ttl").innerHTML="Day "+n+" <span>/ 50</span>";
  $("hdr").innerHTML='<span class="pill">Week '+Math.ceil(n/7)+'</span><span class="pill">'+phase(n)+'</span>'+(mock?'<span class="pill m">Mock day</span>':'')+'<span class="pill">'+hrs(n)+'h study</span>';
  const ex=get("x"+n,[]),ed=get("e"+n,{});
- const all=r.map(x=>[x[0],x[1],x[2],0]).concat(ex.map(x=>[x.id,x.tm||"Extra",x.t,1]));
+ const hd=get("h"+n,{});
+ const all=r.map(x=>[x[0],x[1],x[2],0]).concat(ex.map(x=>[x.id,x.tm||"Extra",x.t,1])).filter(x=>!hd[x[0]]);
  const mins=x=>{const m=TM.exec((ed[x[0]]||{}).tm||x[1]);return m?+m[1]*60+ +m[2]:1e9};
  all.sort((a,b)=>mins(a)-mins(b));
  const dn=all.filter(x=>c[x[0]]).length;
@@ -197,8 +206,11 @@ function render(){
  all.forEach(x=>{const k=x[0],e=ed[k]||{},tm=e.tm||x[1],raw=e.t!=null?esc(e.t):(x[3]?esc(x[2]):x[2]);
   if(editing===k){const pt=e.t!=null?e.t:plain(x[2]);h+='<div class="it"><div class="bd"><input class="ei" id="ett" type="time" aria-label="Time" value="'+tv(tm)+'"><input class="ei" id="et" aria-label="Task" value="'+esc(pt)+'"><button class="b p" data-a="s" data-k="'+k+'">Save</button> <button class="b" data-a="c">Cancel</button>'+(!x[3]&&ed[k]?' <button class="b" data-a="r" data-k="'+k+'">Reset</button>':'')+'</div></div>';return}
   const ic=x[3]?"⭐":(mock&&k=="b1"?"📝":IC[k]||"•");
-  h+='<label class="it'+(c[k]?' done':'')+(mock&&k=="b1"?' mock':'')+'"><input class="ck" type="checkbox" data-k="'+k+'"'+(c[k]?' checked':'')+'><span class="ico">'+ic+'</span><span class="bd"><span class="tm">'+fmt(tm)+'</span><span class="tx">'+raw+'</span></span><span class="ac"><button data-a="e" data-k="'+k+'" aria-label="Edit">✎</button>'+(x[3]?'<button data-a="x" data-k="'+k+'" aria-label="Delete">✕</button>':'')+'</span></label>'});
+  h+='<label class="it'+(c[k]?' done':'')+(mock&&k=="b1"?' mock':'')+'"><input class="ck" type="checkbox" data-k="'+k+'"'+(c[k]?' checked':'')+'><span class="ico">'+ic+'</span><span class="bd"><span class="tm">'+fmt(tm)+'</span><span class="tx">'+raw+'</span></span><span class="ac"><button data-a="e" data-k="'+k+'" aria-label="Edit">✎</button>'+(x[3]?'<button data-a="x" data-k="'+k+'" aria-label="Delete">✕</button>':'<button data-a="mp" data-k="'+k+'" aria-label="Move to pending">⏳</button>')+'</span></label>'});
  $("list").innerHTML=h;
+ const pl=get("p",[]);
+ $("pc").textContent=pl.length;
+ $("pend").innerHTML=pl.length?pl.map(q=>'<div class="it"><span class="ico">⏳</span><span class="bd"><span class="tm">From Day '+q.f+'</span><span class="tx">'+esc(q.t)+'</span></span><span class="ac"><button class="plus" data-a="pa" data-k="'+q.id+'" aria-label="Add to this day">＋</button><button data-a="pd" data-k="'+q.id+'" aria-label="Remove">✕</button></span></div>').join(""):'<div class="empty">Nothing pending. Tap ⏳ on any task to park it here, then ＋ adds it to whichever day you are viewing.</div>';
  const w0=(Math.ceil(n/7)-1)*7+1;let wh="";
  for(let i=w0;i<Math.min(w0+7,51);i++)wh+='<button class="wc'+(i==n?' on':'')+(dayDone(i)?' ok':'')+'" data-d="'+i+'"><small>Day</small><b>'+i+'</b></button>';
  $("wk").innerHTML=wh;
@@ -228,8 +240,19 @@ $("list").addEventListener("click",e=>{
   editing=null}
  else if(a=="r"){const ed=get("e"+cur,{});delete ed[k];put("e"+cur,ed);editing=null}
  else if(a=="x"){put("x"+cur,get("x"+cur,[]).filter(z=>z.id!=k));editing=null}
+ else if(a=="mp"){toPending(k)}
  render();
 });
+function taskText(k){const ed=get("e"+cur,{}),e=ed[k];if(e&&e.t!=null)return e.t;const x=get("x"+cur,[]).find(z=>z.id==k);if(x)return x.t;const b=items(cur).r.find(z=>z[0]==k);return b?plain(b[2]):""}
+function toPending(k){const t=taskText(k);if(!t)return;const pl=get("p",[]);pl.push({id:"p"+Date.now()+k,t,f:cur});put("p",pl);
+ const xs=get("x"+cur,[]);if(xs.some(z=>z.id==k))put("x"+cur,xs.filter(z=>z.id!=k));else{const hd=get("h"+cur,{});hd[k]=true;put("h"+cur,hd)}}
+$("pend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k,a=b.dataset.a,pl=get("p",[]),i=pl.findIndex(z=>z.id==k);if(i<0)return;
+ if(a=="pa"){const xs=get("x"+cur,[]);xs.push({id:"x"+Date.now(),t:pl[i].t,tm:""});put("x"+cur,xs)}
+ pl.splice(i,1);put("p",pl);render()});
+$("mv").onclick=()=>{const c=get("d"+cur,{}),hd=get("h"+cur,{});["b1","b2","b3","b4","q"].filter(k=>!c[k]&&!hd[k]).concat(get("x"+cur,[]).filter(z=>!c[z.id]).map(z=>z.id)).forEach(toPending);render()};
+function addPend(){const t=$("pin").value.trim();if(!t)return;const pl=get("p",[]);pl.push({id:"p"+Date.now(),t,f:cur});put("p",pl);$("pin").value="";render()}
+$("pbtn").onclick=addPend;
+$("pin").addEventListener("keydown",e=>{if(e.key=="Enter")addPend()});
 function addTask(){const t=$("at").value.trim();if(!t)return;const xs=get("x"+cur,[]);xs.push({id:"x"+Date.now(),t,tm:$("atm").value||""});put("x"+cur,xs);$("at").value="";$("atm").value="";render()}
 $("ab").onclick=addTask;
 $("at").addEventListener("keydown",e=>{if(e.key=="Enter")addTask()});
