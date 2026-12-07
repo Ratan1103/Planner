@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>RRB SM 50-Day Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--card:#fff;--ink:#222b38;--mut:#8792a2;--line:#e9eff6;--acc:#5bb8f7;--acc2:#eaf6ff;--acc3:#cfe8fc;--accT:#2b8fdc;--mock:#fff5e6;--mockB:#fbdcae}
+@media (prefers-color-scheme:dark){:root[data-theme="dark"]{--bg:#fff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 50% at 100% -10%,#e0f2ff 0,#fff 62%) no-repeat,var(--bg);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 130px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sub{color:var(--mut);font-size:14px;font-weight:600}
+h1{font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:4px 0 10px}
+h1 span{font-size:18px;color:var(--mut);font-weight:600;letter-spacing:0}
+.ring{position:relative;width:72px;height:72px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.rb{stroke:var(--acc2)}
+.rf{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset .4s}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--accT)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;background:var(--acc2);color:var(--accT);border-radius:99px;padding:4px 11px;margin:0 6px 6px 0}
+.pill.m{background:var(--mock);color:#c9791c}
+.bar{height:6px;background:var(--acc2);border-radius:8px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;width:0;transition:width .3s}
+.stats{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.wc{border:0;background:#f4f9fe;color:var(--mut);border-radius:16px;padding:8px 0 10px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+.wc small{font-size:10.5px;font-weight:600}
+.wc b{font-size:16px;font-weight:800;color:var(--ink)}
+.wc.on{background:var(--acc);box-shadow:0 6px 16px rgba(91,184,247,.4)}
+.wc.on small,.wc.on b{color:#fff}
+.wc.ok::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.wc.on.ok::after{background:#fff}
+.sec{font-weight:800;font-size:17px;margin:26px 2px 10px}
+.it{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 4px 16px rgba(91,184,247,.10);transition:opacity .2s}
+.it.done{opacity:.55}
+.it.done .tx{text-decoration:line-through}
+.it.mock{background:var(--mock);border-color:var(--mockB)}
+.ck{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--acc3);background:#fff;flex:none;margin:0;cursor:pointer}
+.ck:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--acc)}
+.ico{width:40px;height:40px;border-radius:14px;background:var(--acc2);display:grid;place-items:center;font-size:19px;flex:none}
+.mock .ico{background:#ffe6c2}
+.bd{flex:1;min-width:0}
+.tm{font-size:12px;font-weight:700;color:var(--accT)}
+.tx{font-size:14.5px;line-height:1.4;display:block}
+.tx b{font-weight:700}
+.ac{display:flex;flex-direction:column;gap:4px;flex:none}
+.ac .plus{background:var(--acc);color:#fff;font-size:20px;line-height:1}
+.empty{color:var(--mut);font-size:13.5px;background:#f4faff;border-radius:18px;padding:14px;margin-bottom:10px}
+.mvb{width:100%;margin-top:2px}
+.ac button{width:32px;height:32px;border-radius:50%;border:0;background:var(--acc2);color:var(--accT);font-size:14px;font-weight:700}
+.b{border:0;background:var(--acc2);color:var(--accT);border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px}
+.b.p{background:var(--acc);color:#fff;box-shadow:0 6px 14px rgba(91,184,247,.35)}
+.ei{width:100%;border:1.5px solid var(--acc3);border-radius:14px;padding:10px 12px;font:inherit;margin-bottom:8px;color:var(--ink);background:#fff}
+.ei:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#f4faff;border-radius:22px;padding:12px}
+.add .ei{margin:0;flex:1;min-width:130px;width:auto}
+.add .tmi{flex:none;min-width:0}
+textarea{width:100%;border:1.5px solid var(--acc3);background:#fff;color:var(--ink);border-radius:18px;padding:12px;font:inherit;min-height:76px}
+textarea:focus{outline:2px solid var(--acc)}
+.row{display:flex;gap:10px;align-items:center;margin-top:22px;font-size:14px;color:var(--mut);flex-wrap:wrap;font-weight:600}
+input[type=date]{border:1.5px solid var(--acc3);background:#fff;color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit}
+.tip{font-size:12.5px;color:var(--mut);margin-top:16px;line-height:1.55}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:7px;box-shadow:0 10px 32px rgba(91,184,247,.30);z-index:5}
+.dock button{border:0;border-radius:99px;font:inherit;font-weight:700}
+.dock .n{width:46px;height:46px;background:var(--acc2);color:var(--accT);font-size:22px}
+.dock .n:disabled{opacity:.4}
+.dock .t{height:46px;padding:0 24px;background:var(--acc);color:#fff;font-size:15px}
+</style></head><body><main>
+<div class="top"><div><div class="sub" id="date"></div><h1 id="ttl"></h1><div id="hdr"></div></div>
+<div class="ring"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="26"/><circle class="rf" id="rf" cx="32" cy="32" r="26"/></svg><span id="rp"></span></div></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="stats"><span id="s1"></span><span id="s2"></span></div>
+<div class="wk" id="wk"></div>
+<div class="sec">Plan for the day</div>
+<div id="list"></div>
+<button class="b mvb" id="mv">⏳ Move unfinished study tasks to pending</button>
+<div class="sec">Add an extra task</div>
+<div class="add"><input class="ei tmi" id="atm" type="time" aria-label="Time (optional)"><input class="ei" id="at" type="text" placeholder="e.g. Revise notes, call a friend…"><button class="b p" id="ab">Add</button></div>
+<div class="sec">Pending works <span class="pill" id="pc">0</span></div>
+<div id="pend"></div>
+<div class="add"><input class="ei" id="pin" type="text" placeholder="Add something to pending…"><button class="b p" id="pbtn">Add</button></div>
+<div class="sec">Notes / mock score (%)</div>
+<textarea id="note" placeholder="Score, weak topics, mistakes to revisit…"></textarea>
+<div class="row"><label for="sd">Day 1 starts on</label><input type="date" id="sd"></div>
+<div class="tip">Tip: use your browser’s “Add to Home Screen” so this opens like an app. Your ticks and edits are saved on this device.</div>
+</main>
+<div class="dock"><button class="n" id="prev" aria-label="Previous day">‹</button><button class="t" id="today">Today</button><button class="n" id="next" aria-label="Next day">›</button></div>
+<script>
+// [Science/Maths, DI, Logical/RC, Mental Reasoning, Practice Qs, PYQ/Mock]
+const D=[
+["Percentages: basics & fraction equivalents","Calculation speed & approximation drills","English RC: 1 science passage (main idea)","Fraction-to-% table & squares (1–30)",60,"NTPC CBT-1 Percentages PYQs (25 Qs)"],
+["Percentages: successive change & population","Tabular DI: basics & row/col ratios (2 sets)","English RC: 1 history passage (supporting idea)","Number series: difference & ratio patterns",65,"NTPC CBT-2 Percentages PYQs (25 Qs)"],
+["Ratio & Proportion: core concepts & mixtures","Tabular DI: missing value tables (2 sets)","English RC: 1 society passage (main idea)","Number series: squares, cubes & mixed",65,"NTPC Ratio & Proportion PYQs (30 Qs)"],
+["Averages: weighted avg & age problems","Bar graphs: simple & clustered (2 sets)","English RC: 1 environment passage (tone/style)","Analogy: word & number relationships",65,"NTPC Averages PYQs (30 Qs)"],
+["Profit & Loss: CP, SP, marked price","Bar graphs: stacked bar charts (2 sets)","English RC: 1 technology passage (application)","Analogy: letter & mixed pairs",70,"NTPC Profit & Loss PYQs (30 Qs)"],
+["Discounts & dishonest dealer problems","Line charts: growth rate & trends (2 sets)","English RC: 1 culture passage (logical structure)","Coding-Decoding: letter shifting",70,"NTPC Discount PYQs (25 Qs)"],
+["Weekly arithmetic revision & mistake audit","Mixed tabular + bar + line DI (3 sets)","2 timed RC passages (15 mins)","Week 1 formula & pattern review",80,"Sectional test: Arithmetic + Basic DI (50 Qs)"],
+["Number System: divisibility, remainders, unit digit","Pie charts: degree-to-% conversion (2 sets)","English RC: 1 literature passage","Coding-Decoding: number & symbol coding",70,"NTPC Number System PYQs (30 Qs)"],
+["LCM & HCF: word problems & remainder cases","Double pie charts (2 sets)","English RC: 1 mythology passage","Coding-Decoding: substitutional/sentence",70,"NTPC LCM/HCF PYQs (25 Qs)"],
+["Physics: units & measurements + SI conversions","Pie + table mixed DI (2 sets)","English RC: 1 abstract topic passage","Ranking: linear & position problems",65,"RRB ALP CBT-2 Units & Measurements PYQs (30 Qs)"],
+["Time, Speed & Distance: relative speed & trains","Line + table mixed DI (2 sets)","English RC: 1 science passage (inference)","Ranking: interchange & min/max",70,"NTPC TSD & Trains PYQs (30 Qs)"],
+["Boats & Streams + Races","Textual data analysis / caselet DI (2 sets)","English RC: 1 history passage (inference)","Arrangements: linear seating basics",70,"NTPC Boats & Races PYQs (25 Qs)"],
+["Work, Time & Power: efficiency & pipes","Caselet DI: percentage & ratio based (2 sets)","English RC: 1 environment passage (structure)","Arrangements: circular seating basics",70,"NTPC Time & Work PYQs (30 Qs)"],
+["Physics: mass, weight & density + weekly audit","Mixed pie + caselet DI (3 sets)","2 timed RC passages (15 mins)","Week 2 formula & coding review",80,"RRB ALP Mass/Weight/Density PYQs (30 Qs)"],
+["Physics: work, power & energy numericals","Venn diagram DI: 2-set & 3-set (2 sets)","Logical: syllogism (Venn method)","Series completion: alphanumeric",70,"RRB ALP Work/Power/Energy PYQs (30 Qs)"],
+["Physics: friction & motion laws numericals","Venn diagram DI: max/min cases (2 sets)","Logical: syllogism (either-or & possibility)","Series completion: wrong term finding",70,"RRB ALP Friction PYQs (25 Qs)"],
+["Basic Science full revision & formula drill","Data sufficiency: arithmetic based (20 Qs)","Logical: binary logic (truth-teller/liar)","Analogy & coding mixed drill (25 Qs)",75,"ALP Basic Science mixed PYQ set (40 Qs)"],
+["Phase 1 consolidation: arithmetic + physics","Data sufficiency: mixed quant (20 Qs)","2 timed RC passages + binary logic drill","Phase 1 error log & formula sheet",80,"Phase 1 mini-mock (60 Qs, 70 mins)"],
+["Algebra: identities & simplification","Multi-source DI: table + chart (2 sets)","Logical: blood relations (coded & tree)","Mental reasoning speed set (20 Qs)",75,"NTPC Algebra PYQs (30 Qs)"],
+["Linear equations: 1 & 2 variable word problems","Multi-source DI: pie + bar (2 sets)","Logical: family tree puzzles + 1 RC","Mental reasoning speed set (20 Qs)",75,"NTPC Linear Equations PYQs (25 Qs)"],
+["Arithmetic Progression: nth term & sum","Weekly DI sprint (3 mixed sets)","Logical: clocks (angles, gain/loss) + 1 RC","Week 3 revision & mistake audit",80,"NTPC CBT-2 Quant PYQ set (35 Qs)"],
+["Geometry: lines, angles & triangles","Scatter plots: reading & correlation (2 sets)","Logical: calendars (odd days, leap years) + 1 RC","Ranking & linear arrangement drill (20 Qs)",75,"NTPC Geometry PYQs (30 Qs)"],
+["Geometry: circles, chords & quadrilaterals","Statistical curves & histograms (2 sets)","Logical: assumptions & arguments + 1 RC","Circular & floor arrangement drill (20 Qs)",75,"NTPC Geometry Circles PYQs (25 Qs)"],
+["Trigonometry: ratios, identities & values","Data arrangement & drawing inferences (2 sets)","Logical: logic-based puzzles (grid/matrix)","Coding-Decoding timed drill (25 Qs)",75,"NTPC Trigonometry PYQs (30 Qs)"],
+["Trigonometry: heights & distances","Multi-source DI: text + table (2 sets)","Logical: scheduling & distribution puzzles + 1 RC","Number series timed drill (25 Qs)",75,"NTPC Heights & Distances PYQs (20 Qs)"],
+["Area & Volume: 2D mensuration (triangles/circles)","Data sufficiency: geometry & algebra (20 Qs)","2 timed English RC passages (inference/style)","Analogy timed drill (25 Qs)",80,"NTPC 2D Mensuration PYQs (30 Qs)"],
+["Area & Volume: 3D (cylinder, cone, sphere, prism)","Advanced DI: scatter + curve mix (2 sets)","2 timed English RC passages (application)","Mixed mental reasoning set (25 Qs)",80,"NTPC 3D Mensuration PYQs (30 Qs)"],
+["Weekly advanced maths formula & mistake audit","Weekly advanced DI sprint (3 sets)","Logical reasoning mixed test (25 Qs)","Week 4 full revision",85,"NTPC CBT-2 Reasoning PYQ set (35 Qs)"],
+["Probability: coins, dice, cards & balls","Multi-source DI: 3 timed sets","Logical: binary logic + syllogism drill (25 Qs)","Mental reasoning full sectional (20 Qs, 18 min)",80,"NTPC Probability PYQs (25 Qs)"],
+["Statistics: mean, median, mode, variance & SD","Data arrangement & inference (3 sets)","Logical: clocks, calendars & blood relations","Mental reasoning full sectional (20 Qs, 18 min)",80,"NTPC Statistics PYQs (25 Qs)"],
+["Basic Science + advanced maths mixed drill","Data sufficiency + Venn diagram sprint (25 Qs)","2 timed RC passages + assumptions drill","Ranking & seating arrangements sprint (20 Qs)",85,"ALP Science + NTPC Maths combined set (40 Qs)"],
+["Phase 2 complete syllabus audit & formula sheet","3 mixed moderate-hard DI sets","2 timed RC passages + logic puzzles","Phase 2 error log consolidation",85,"Phase 2 full sectional check (80 Qs)"],
+["Full-length CBT Mock #1 (100 Qs, 120 mins)","Mock #1 deep analysis: DI & quant time audit","Mock #1 analysis: RC & logical accuracy","Update master error log",100,"Full-length CBT Mock #1 (CEN 08/2026 pattern)"],
+["Weak-topic repair from Mock #1 (maths/science)","Timed DI sprint: 3 sets in 30 mins","2 timed RC passages + puzzle repair","Mental reasoning 20-min speed drill",80,"Targeted PYQs for Mock #1 weak chapters"],
+["Full-length CBT Mock #2 (100 Qs, 120 mins)","Mock #2 deep analysis: accuracy vs attempts","Mock #2 analysis: negative marking audit","Update master error log",100,"Full-length CBT Mock #2 (CEN 08/2026 pattern)"],
+["Weak-topic repair from Mock #2 (physics/adv maths)","Timed DI sprint: multi-source & scatter (3 sets)","Logical capability sectional (20 Qs, 25 mins)","Mental reasoning sectional (20 Qs, 18 mins)",80,"Targeted PYQs for Mock #2 weak chapters"],
+["Full-length CBT Mock #3 (100 Qs, 120 mins)","Mock #3 deep analysis: question selection audit","Mock #3 analysis: RC speed audit","Update master error log",100,"Full-length CBT Mock #3 (CEN 08/2026 pattern)"],
+["Basic Science & arithmetic speed drill (30 Qs)","Timed DI sprint: caselet & data sufficiency (3 sets)","2 timed RC passages + binary logic drill","Arrangement & coding speed drill (25 Qs)",85,"NTPC CBT-2 high-difficulty maths PYQs (35 Qs)"],
+["Full-length CBT Mock #4 (100 Qs, 120 mins)","Mock #4 deep analysis: 90-sec skip rule audit","Mock #4 analysis: logical puzzle review","Update master error log",100,"Full-length CBT Mock #4 (CEN 08/2026 pattern)"],
+["Weak-topic repair: geometry, trig & statistics","Timed DI sprint: statistical curves & Venn (3 sets)","2 timed RC passages + syllogism/assumptions","Mental reasoning 18-min speed drill",85,"Targeted PYQs for Mock #4 weak chapters"],
+["Full-length CBT Mock #5 (100 Qs, 120 mins)","Mock #5 deep analysis: score trend check","Mock #5 analysis: RC & logical accuracy","Update master error log",100,"Full-length CBT Mock #5 (CEN 08/2026 pattern)"],
+["Phase 3 error log complete re-solve","4 timed mixed DI sets (40 mins)","3 timed RC passages (22 mins)","Mental reasoning full revision",90,"Re-solve all incorrect Qs from Mocks #1–#5"],
+["Full-length CBT Mock #6 (100 Qs, 120 mins)","Mock #6 analysis & error log update","1 quick RC passage + tone review","Physics SI units & formula flashcards",100,"Full-length CBT Mock #6 (target 85%+ accuracy)"],
+["Full-length CBT Mock #7 (100 Qs, 120 mins)","Mock #7 analysis & error log update","Logical puzzles & binary logic recap","Mensuration & trig formula flashcards",100,"Full-length CBT Mock #7 (target 85%+ accuracy)"],
+["Full-length CBT Mock #8 (100 Qs, 120 mins)","Mock #8 analysis & error log update","2 quick RC passages (15 mins)","Arithmetic & stats formula flashcards",100,"Full-length CBT Mock #8 (target 85%+ accuracy)"],
+["Full-length CBT Mock #9 (100 Qs, 120 mins)","Mock #9 analysis & error log update","Syllogism & clocks/calendars recap","DI approximation & fraction table drill",100,"Full-length CBT Mock #9 (target 85%+ accuracy)"],
+["Full-length CBT Mock #10 (100 Qs, 120 mins)","Mock #10 analysis & error log update","2 quick RC passages (15 mins)","Mental reasoning high-error pattern review",100,"Full-length CBT Mock #10 (target 85%+ accuracy)"],
+["Full-length CBT Mock #11 (100 Qs, 120 mins)","Mock #11 final exam-simulation audit","Lock final exam-hall attempt order","Final error log snapshot",100,"Full-length CBT Mock #11 (final dress rehearsal)"],
+["Full revision: maths & basic science formula sheets","Light DI review: 2 familiar sets only","Light RC review: strategy & elimination rules","Re-solve top 30 tricky error-log Qs",40,"Error-log top-30 re-solve (no new mock)"],
+["Quick scan: SI units, identities, fraction tables","Zero heavy practice — stay mentally fresh","Review exam-hall time split & negative marking rule","Light CBAT familiarization & A-2 medical checklist",15,"CBAT battery overview & exam day checklist"]
+];
+const $=id=>document.getElementById(id);
+const K="rrbsm_";
+const get=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+let start=get("start",iso(new Date()));
+const dayOf=()=>Math.floor((new Date(iso(new Date()))-new Date(start))/864e5)+1;
+let cur=Math.min(50,Math.max(1,dayOf()));
+const phase=n=>n<=18?"Phase 1":n<=32?"Phase 2":n<=42?"Phase 3":"Phase 4";
+const hrs=n=>n==50?4:n==49?5:6;
+const IC={wake:"⏰",ex:"🏃",bf:"🍳",b1:"📚",b2:"📊",b3:"📖",b4:"🧠",q:"🎯",lunch:"🍱",walk:"🚶",log:"📒",plan:"🗓️",sleep:"🌙"};
+function items(n){
+ const d=D[n-1],mock=/^Full-length/.test(d[0]),r=[];
+ r.push(["wake","7:00","Wake up, drink water, get ready"]);
+ r.push(["ex","7:15","Morning exercise (30 min) + stretch"]);
+ r.push(["bf","8:00","Breakfast + quick plan check"]);
+ if(mock){
+  r.push(["b1","9:00","<b>"+d[0]+"</b><br>Sit it like the real exam, no pauses"]);
+  r.push(["b2","12:30","<b>Analysis:</b> "+d[1]]);
+  r.push(["lunch","13:30","Lunch + rest"]);
+  r.push(["b3","15:00","<b>Review:</b> "+d[2]]);
+ }else{
+  r.push(["b1","8:30","<b>Basic Science & Maths (2h):</b> "+d[0]]);
+  r.push(["b2","10:45","<b>Data Analysis & DI (1.5h):</b> "+d[1]]);
+  r.push(["lunch","12:15","Lunch + short rest"]);
+  r.push(["b3","14:00","<b>Logical & English RC (1.5h):</b> "+d[2]]);
+ }
+ r.push(["b4","16:30","<b>Mental Reasoning & Revision (1h):</b> "+d[3]]);
+ r.push(["q","17:45","<b>Practice target: "+d[4]+" Qs</b> · "+d[5]]);
+ r.push(["walk","19:00","Walk / break, dinner"]);
+ r.push(["log","20:30","Update error log, note score below"]);
+ r.push(["plan","21:15","Check tomorrow’s plan, then wind down"]);
+ r.push(["sleep","22:30","Lights out (7–8 hours of sleep)"]);
+ return {r,mock};
+}
+function dayDone(n){const {r}=items(n),c=get("d"+n,{}),hd=get("h"+n,{});return r.every(x=>hd[x[0]]||c[x[0]])&&get("x"+n,[]).every(x=>c[x.id])}
+let editing=null,editDay=0;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const TM=/^(\d{1,2}):(\d{2})$/;
+const fmt=t=>{const m=TM.exec(t);if(!m)return esc(t);const h=+m[1];return ((h%12)||12)+":"+m[2]+" "+(h<12?"AM":"PM")};
+const tv=t=>{const m=TM.exec(t);return m?m[1].padStart(2,"0")+":"+m[2]:""};
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<br>/g," — ");return d.textContent};
+function render(){
+ if(editDay!==cur)editing=null;
+ const n=cur,{r,mock}=items(n),c=get("d"+n,{});
+ const dt=new Date(start);dt.setDate(dt.getDate()+n-1);
+ $("date").textContent=dt.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+ $("ttl").innerHTML="Day "+n+" <span>/ 50</span>";
+ $("hdr").innerHTML='<span class="pill">Week '+Math.ceil(n/7)+'</span><span class="pill">'+phase(n)+'</span>'+(mock?'<span class="pill m">Mock day</span>':'')+'<span class="pill">'+hrs(n)+'h study</span>';
+ const ex=get("x"+n,[]),ed=get("e"+n,{});
+ const hd=get("h"+n,{});
+ const all=r.map(x=>[x[0],x[1],x[2],0]).concat(ex.map(x=>[x.id,x.tm||"Extra",x.t,1])).filter(x=>!hd[x[0]]);
+ const mins=x=>{const m=TM.exec((ed[x[0]]||{}).tm||x[1]);return m?+m[1]*60+ +m[2]:1e9};
+ all.sort((a,b)=>mins(a)-mins(b));
+ const dn=all.filter(x=>c[x[0]]).length;
+ let h="";
+ all.forEach(x=>{const k=x[0],e=ed[k]||{},tm=e.tm||x[1],raw=e.t!=null?esc(e.t):(x[3]?esc(x[2]):x[2]);
+  if(editing===k){const pt=e.t!=null?e.t:plain(x[2]);h+='<div class="it"><div class="bd"><input class="ei" id="ett" type="time" aria-label="Time" value="'+tv(tm)+'"><input class="ei" id="et" aria-label="Task" value="'+esc(pt)+'"><button class="b p" data-a="s" data-k="'+k+'">Save</button> <button class="b" data-a="c">Cancel</button>'+(!x[3]&&ed[k]?' <button class="b" data-a="r" data-k="'+k+'">Reset</button>':'')+'</div></div>';return}
+  const ic=x[3]?"⭐":(mock&&k=="b1"?"📝":IC[k]||"•");
+  h+='<label class="it'+(c[k]?' done':'')+(mock&&k=="b1"?' mock':'')+'"><input class="ck" type="checkbox" data-k="'+k+'"'+(c[k]?' checked':'')+'><span class="ico">'+ic+'</span><span class="bd"><span class="tm">'+fmt(tm)+'</span><span class="tx">'+raw+'</span></span><span class="ac"><button data-a="e" data-k="'+k+'" aria-label="Edit">✎</button>'+(x[3]?'<button data-a="x" data-k="'+k+'" aria-label="Delete">✕</button>':'<button data-a="mp" data-k="'+k+'" aria-label="Move to pending">⏳</button>')+'</span></label>'});
+ $("list").innerHTML=h;
+ const pl=get("p",[]);
+ $("pc").textContent=pl.length;
+ $("pend").innerHTML=pl.length?pl.map(q=>'<div class="it"><span class="ico">⏳</span><span class="bd"><span class="tm">From Day '+q.f+'</span><span class="tx">'+esc(q.t)+'</span></span><span class="ac"><button class="plus" data-a="pa" data-k="'+q.id+'" aria-label="Add to this day">＋</button><button data-a="pd" data-k="'+q.id+'" aria-label="Remove">✕</button></span></div>').join(""):'<div class="empty">Nothing pending. Tap ⏳ on any task to park it here, then ＋ adds it to whichever day you are viewing.</div>';
+ const w0=(Math.ceil(n/7)-1)*7+1;let wh="";
+ for(let i=w0;i<Math.min(w0+7,51);i++)wh+='<button class="wc'+(i==n?' on':'')+(dayDone(i)?' ok':'')+'" data-d="'+i+'"><small>Day</small><b>'+i+'</b></button>';
+ $("wk").innerHTML=wh;
+ let full=0;for(let i=1;i<=50;i++)if(dayDone(i))full++;
+ const p=all.length?dn/all.length:0;
+ $("rf").style.strokeDashoffset=163.4*(1-p);$("rp").textContent=Math.round(p*100)+"%";
+ $("pb").style.width=(full/50*100)+"%";
+ $("s1").textContent=dn+"/"+all.length+" tasks today";
+ $("s2").textContent=full+"/50 days complete";
+ $("note").value=get("n"+n,"");
+ $("sd").value=start;
+ $("prev").disabled=n==1;$("next").disabled=n==50;
+ if(editing){const i=$("et");if(i)i.focus()}
+}
+$("list").addEventListener("change",e=>{
+ const k=e.target.dataset.k;if(!k||!e.target.classList.contains("ck"))return;
+ const c=get("d"+cur,{});c[k]=e.target.checked;put("d"+cur,c);render();
+});
+$("list").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;e.preventDefault();
+ const k=b.dataset.k,a=b.dataset.a;
+ if(a=="e"){editing=k;editDay=cur}
+ else if(a=="c"){editing=null}
+ else if(a=="s"){const t=$("et").value.trim(),tm=$("ett").value.trim();
+  if(t){const xs=get("x"+cur,[]),i=xs.findIndex(z=>z.id==k);
+   if(i>=0){xs[i].t=t;xs[i].tm=tm;put("x"+cur,xs)}else{const ed=get("e"+cur,{});ed[k]={t,tm};put("e"+cur,ed)}}
+  editing=null}
+ else if(a=="r"){const ed=get("e"+cur,{});delete ed[k];put("e"+cur,ed);editing=null}
+ else if(a=="x"){put("x"+cur,get("x"+cur,[]).filter(z=>z.id!=k));editing=null}
+ else if(a=="mp"){toPending(k)}
+ render();
+});
+function taskText(k){const ed=get("e"+cur,{}),e=ed[k];if(e&&e.t!=null)return e.t;const x=get("x"+cur,[]).find(z=>z.id==k);if(x)return x.t;const b=items(cur).r.find(z=>z[0]==k);return b?plain(b[2]):""}
+function toPending(k){const t=taskText(k);if(!t)return;const pl=get("p",[]);pl.push({id:"p"+Date.now()+k,t,f:cur});put("p",pl);
+ const xs=get("x"+cur,[]);if(xs.some(z=>z.id==k))put("x"+cur,xs.filter(z=>z.id!=k));else{const hd=get("h"+cur,{});hd[k]=true;put("h"+cur,hd)}}
+$("pend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k,a=b.dataset.a,pl=get("p",[]),i=pl.findIndex(z=>z.id==k);if(i<0)return;
+ if(a=="pa"){const xs=get("x"+cur,[]);xs.push({id:"x"+Date.now(),t:pl[i].t,tm:""});put("x"+cur,xs)}
+ pl.splice(i,1);put("p",pl);render()});
+$("mv").onclick=()=>{const c=get("d"+cur,{}),hd=get("h"+cur,{});["b1","b2","b3","b4","q"].filter(k=>!c[k]&&!hd[k]).concat(get("x"+cur,[]).filter(z=>!c[z.id]).map(z=>z.id)).forEach(toPending);render()};
+function addPend(){const t=$("pin").value.trim();if(!t)return;const pl=get("p",[]);pl.push({id:"p"+Date.now(),t,f:cur});put("p",pl);$("pin").value="";render()}
+$("pbtn").onclick=addPend;
+$("pin").addEventListener("keydown",e=>{if(e.key=="Enter")addPend()});
+function addTask(){const t=$("at").value.trim();if(!t)return;const xs=get("x"+cur,[]);xs.push({id:"x"+Date.now(),t,tm:$("atm").value||""});put("x"+cur,xs);$("at").value="";$("atm").value="";render()}
+$("ab").onclick=addTask;
+$("at").addEventListener("keydown",e=>{if(e.key=="Enter")addTask()});
+$("wk").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.d;render();scrollTo(0,0)}});
+$("note").addEventListener("input",e=>put("n"+cur,e.target.value));
+$("prev").onclick=()=>{cur--;render();scrollTo(0,0)};
+$("next").onclick=()=>{cur++;render();scrollTo(0,0)};
+$("today").onclick=()=>{cur=Math.min(50,Math.max(1,dayOf()));render();scrollTo(0,0)};
+$("sd").onchange=e=>{if(e.target.value){start=e.target.value;put("start",start);cur=Math.min(50,Math.max(1,dayOf()));render()}};
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
